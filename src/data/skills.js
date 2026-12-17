@@ -1,8 +1,47 @@
+
 export const skillGroups = [
-  { title: "Programming languages", items: ["Java", "Python", "JavaScript"] },
-  { title: "Frontend development", items: ["HTML", "CSS", "React.js"] },
-  { title: "Backend development", items: ["Node.js", "Express.js", "REST APIs"] },
-  { title: "Databases", items: ["SQL", "RDBMS", "MongoDB"] },
-  { title: "Tools & platforms", items: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Docker"] },
-  { title: "Areas of interest", items: ["Data Structures & Algorithms", "Full-stack development", "Machine learning", "Generative AI"] }
+  {
+    title: "Programming languages",
+    items: ["Java", "Python", "JavaScript"]
+  },
+  {
+    title: "CS fundamentals",
+    items: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Design",
+      "DBMS",
+      "Operating Systems"
+    ]
+  },
+  {
+    title: "Backend & databases",
+    items: [
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "REST APIs",
+      "JWT Authentication",
+      "MySQL",
+      "MongoDB"
+    ]
+  },
+  {
+    title: "Frontend development",
+    items: ["React.js", "HTML", "CSS", "Tailwind CSS"]
+  },
+  {
+    title: "AI & machine learning",
+    items: ["scikit-learn", "Pandas", "NumPy", "Gemini API"]
+  },
+  {
+    title: "Tools & platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Jupyter Notebook",
+      "Vercel",
+      "Render"
+    ]
+  }
 ];

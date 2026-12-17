@@ -126,40 +126,123 @@ function Skills() {
   );
 }
 
+
+
 function ProjectCard({ project }) {
+  const isPhishing = project.name.toLowerCase().includes("phishing");
+  const isHireLens = project.name.toLowerCase().includes("hirlens");
+
   return (
-    <article className="project-card">
-      <div className="project-topline"><span className="project-number">{project.number} / SELECTED WORK</span><span className="project-status">{project.status}</span></div>
-      <div className="project-title-row"><div><span className="project-category">{project.category}</span><h3>{project.name}</h3></div><span className="project-arrow"><ArrowUpRight/></span></div>
-      <p className="project-description">{project.description}</p>
-      <div className="project-detail-grid">
-        <div><h4>THE PROBLEM</h4><p>{project.problem}</p></div>
-        <div><h4>MY APPROACH</h4><p>{project.solution}</p></div>
-      </div>
-      <div className="feature-list">
-        <h4>IMPLEMENTED / PROJECT SCOPE</h4>
-        <ul>{project.features.map(feature => <li key={feature}><ChevronRight size={15}/>{feature}</li>)}</ul>
-      </div>
-      <div className="project-footer">
-        <div className="tech-stack">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
-        <div className="project-links">
-          {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <Github size={15}/></a>}
-          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15}/></a>}
+    <article className={`project-showcase-card ${isHireLens ? "project-featured" : ""}`}>
+      <div className="project-card-visual">
+        <div className="project-visual-top">
+          <span className="project-number">{project.number} / 03</span>
+          <span className="project-status">{project.status}</span>
+        </div>
+
+        <div className="project-visual-content">
+          <span className="project-category">{project.category}</span>
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
         </div>
       </div>
-      {project.note && <p className="project-note"><span>Note:</span> {project.note}</p>}
+
+      <div className="project-card-body">
+        {isPhishing ? (
+          <div className="project-highlight">
+            <strong>95.39%</strong>
+            <span>Model accuracy</span>
+            <small>11,054 URLs · 30 features</small>
+          </div>
+        ) : isHireLens ? (
+          <div className="project-highlight">
+            <strong>AI-powered</strong>
+            <span>Resume & job intelligence</span>
+            <small>Resume scoring · Skill-gap detection</small>
+          </div>
+        ) : (
+          <div className="project-highlight">
+            <strong>15+ Events</strong>
+            <span>Event management platform</span>
+            <small>10+ REST APIs</small>
+          </div>
+        )}
+
+        <div className="project-details">
+          <div>
+            <h4>WHAT IT DOES</h4>
+            <p>{project.solution}</p>
+          </div>
+        </div>
+
+        <div className="project-features">
+          <h4>KEY FEATURES</h4>
+          {project.features.slice(0, 4).map((feature) => (
+            <div className="project-feature" key={feature}>
+              <span>↗</span>
+              {feature}
+            </div>
+          ))}
+        </div>
+
+        {/* Tech stack moved to the bottom */}
+        <div className="project-card-footer">
+          <div className="project-tech">
+            <div className="project-tech-label">TECH STACK</div>
+            <div className="project-visual-bottom">
+              {project.stack.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="project-card-links">
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noreferrer">
+                <Github size={16} /> GitHub
+              </a>
+            )}
+
+            {project.demo && (
+              <a
+                className="project-live-link"
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Live Demo <ExternalLink size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
     </article>
   );
 }
 
+
 function Projects() {
   return (
     <section className="section-wrap section-block" id="projects">
-      <SectionHeading eyebrow="SELECTED WORK" title="Projects that turn ideas into practice." description="A selection of academic and personal projects. Each project includes its problem, approach, technologies, and implementation scope."/>
-      <div className="projects-list">{projects.map(project => <ProjectCard key={project.number} project={project}/>)}</div>
+      <SectionHeading
+        eyebrow="MY WORK"
+        title="Projects I've built."
+        description="A selection of software engineering and machine learning projects, demonstrating practical problem-solving and development skills."
+      />
+
+      <div className="projects-showcase">
+        {projects.map((project) => (
+          <ProjectCard key={project.number} project={project} />
+        ))}
+      </div>
+      <div className="projects-bottom-note">
+        <span>MORE THAN JUST CODE.</span>
+        <p>Each project is an opportunity to learn, solve a problem, and build something useful.</p>
+      </div>
     </section>
   );
 }
+
 
 function Education() {
   return (
